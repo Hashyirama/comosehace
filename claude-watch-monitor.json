@@ -1,0 +1,158 @@
+{
+  "project": {
+    "name": "Claude Watch Monitor",
+    "version": "2.0.0",
+    "status": "design_only",
+    "execution_authorized": false,
+    "requires_user_permission": true,
+    "description": "Monitorar Claude Code no Windows e enviar notificacoes informativas (somente leitura) ao Samsung Galaxy Watch 7, descrevendo qual acao esta sendo requisitada. A decisao e sempre tomada no computador."
+  },
+
+  "devices": {
+    "computer": {
+      "os": "Windows 10/11",
+      "application": "Claude Desktop",
+      "mode": "Code",
+      "internet_required": true
+    },
+    "smartphone": {
+      "os": "Android",
+      "role": "Notification bridge (app ntfy existente, sem app proprio)"
+    },
+    "smartwatch": {
+      "model": "Samsung Galaxy Watch 7",
+      "os": "Wear OS",
+      "notifications": true,
+      "vibration": true,
+      "interactive_actions": false
+    }
+  },
+
+  "architecture": {
+    "windows_monitor": {
+      "language": "Python",
+      "background_execution": false,
+      "note": "Nenhum daemon: cada hook e um script curto que envia a notificacao e termina imediatamente.",
+      "integration": "Claude Code Hooks",
+      "events": ["PermissionRequest", "Notification", "Stop"],
+      "blocks_claude": false,
+      "returns_decision": false
+    },
+
+    "communication": {
+      "provider": "ntfy",
+      "protocol": "HTTPS",
+      "direction": "one_way (Windows -> celular -> relogio)",
+      "bidirectional": false,
+      "authentication_required": true,
+      "preferred_hosting": "self_hosted"
+    },
+
+    "android_app": {
+      "custom_app": false,
+      "purpose": "Apenas receber e espelhar notificacoes no relogio (app ntfy oficial)",
+      "reply_from_phone": false,
+      "reply_from_watch": false
+    }
+  },
+
+  "notification_rules": [
+    {
+      "event": "PermissionRequest",
+      "priority": "high",
+      "title": "Claude pede autorizacao",
+      "message_template": "{tool_name}: {action_summary}",
+      "details": {
+        "include_tool_name": true,
+        "include_action_summary": true,
+        "include_project_name": true,
+        "examples": [
+          "Bash: npm install express",
+          "Edit: src/app.py",
+          "Write: README.md",
+          "WebFetch: example.com"
+        ]
+      },
+      "actions": [],
+      "footer": "Responda no computador."
+    },
+    {
+      "event": "Notification",
+      "priority": "high",
+      "title": "Claude precisa da sua atencao",
+      "message_template": "{notification_message}",
+      "actions": []
+    },
+    {
+      "event": "Stop",
+      "priority": "default",
+      "title": "Claude terminou a tarefa",
+      "message_template": "Projeto: {project_name}",
+      "actions": []
+    }
+  ],
+
+  "message_formatting": {
+    "max_length_chars": 180,
+    "truncate_long_commands": true,
+    "show_command_in_full_only_on_desktop": true,
+    "redact_patterns": [
+      "tokens e chaves de API",
+      "senhas em argumentos",
+      "variaveis de ambiente sensiveis",
+      "caminhos de arquivos .env"
+    ],
+    "language": "pt-BR"
+  },
+
+  "response_handling": {
+    "enabled": false,
+    "note": "Nenhuma resposta e enviada ao Claude pelo relogio ou celular. O prompt de permissao permanece no Claude Desktop e so o usuario decide la.",
+    "timeout": {
+      "enabled": false
+    }
+  },
+
+  "security": {
+    "encrypted_transport": true,
+    "authentication": true,
+    "access_token_in_env_var_not_in_file": true,
+    "private_topic_with_acl": true,
+    "no_automatic_approval": true,
+    "no_remote_approval": true,
+    "no_remote_terminal_access": true,
+    "no_password_storage": true,
+    "sensitive_data_redaction": true,
+    "rate_limit_per_minute": 10,
+    "prevent_duplicate_notifications": true,
+    "fail_open_to_local_prompt": true,
+    "notification_failure_never_blocks_claude": true
+  },
+
+  "workflow": [
+    "Claude solicita permissao ou termina a tarefa",
+    "Hook do Claude Code executa o script Python",
+    "Script monta mensagem com ferramenta e descricao da acao, remove dados sensiveis",
+    "Script envia notificacao ao ntfy (HTTPS autenticado) e encerra sem bloquear o Claude",
+    "Celular Android recebe a notificacao",
+    "Galaxy Watch vibra e exibe a descricao da acao",
+    "Usuario decide no Claude Desktop (computador)"
+  ],
+
+  "development_stages": [
+    "Criar script de notificacao para Windows",
+    "Configurar hooks do Claude Code (PermissionRequest, Notification, Stop)",
+    "Configurar ntfy com topico privado e token",
+    "Implementar formatacao e redacao de dados sensiveis",
+    "Testar entrega no celular e no Galaxy Watch",
+    "Testar falhas (sem internet, ntfy fora do ar) garantindo que o Claude nao trava"
+  ],
+
+  "restrictions": {
+    "no_installation_without_permission": true,
+    "no_configuration_changes_without_permission": true,
+    "no_file_deletion": true,
+    "no_automatic_execution_of_commands": true,
+    "user_controls_all_permissions": true
+  }
+}
