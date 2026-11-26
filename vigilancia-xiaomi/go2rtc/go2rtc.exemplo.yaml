@@ -1,0 +1,15 @@
+# Configuração do go2rtc.
+# O login da conta Xiaomi é adicionado aqui automaticamente pelo painel web
+# (http://IP-DO-PC:1984 > Add > Xiaomi).
+
+api:
+  # Proteja o painel web. TROQUE a senha.
+  username: admin
+  password: troque-esta-senha
+
+streams:
+  # Depois de logar no painel, copie o link da sua câmera e cole aqui, com o nome "camera1".
+  # Exemplo:
+  # camera1: xiaomi://1234567890:cn@192.168.1.123?did=9876543210&model=isa.camera.hlc7
+  #
+  # Mais câmeras: camera2, camera3... (e adicione o nome em CAMERAS no .env)

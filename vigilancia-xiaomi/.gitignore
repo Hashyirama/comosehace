@@ -1,0 +1,5 @@
+# Configurações pessoais (contêm senha e o token da conta Xiaomi)
+.env
+go2rtc/go2rtc.yaml
+# Vídeos gravados
+gravacoes/
