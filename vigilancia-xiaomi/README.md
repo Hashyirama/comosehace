@@ -19,6 +19,17 @@ Câmera Xiaomi ──(rede local)──> go2rtc ──RTSP──> gravador (ffmp
 
 ---
 
+## ⚡ Instalação rápida no Windows (recomendado)
+
+1. Baixe esta pasta para o PC (por exemplo em `C:\vigilancia-xiaomi`).
+2. Dê **duplo clique em `instalar.bat`** e responda às perguntas (pasta, dias de gravação, senha).
+   - Se o Docker não estiver instalado, ele instala e pede para **reiniciar o PC** — depois rode `instalar.bat` de novo.
+3. O painel abre no navegador: siga o **passo 4** abaixo para conectar a câmera e depois dê duplo clique em `reiniciar.bat`.
+
+Atalhos: `reiniciar.bat` (aplica mudanças) · `ver-logs.bat` (ver se está gravando) · `SENHA-DO-PAINEL.txt` (sua senha).
+
+A instalação manual abaixo é para Linux ou para quem prefere fazer passo a passo.
+
 ## 1. Instalar o Docker
 
 - **Windows 10/11:** instale o [Docker Desktop](https://www.docker.com/products/docker-desktop/) (aceite usar WSL 2).
