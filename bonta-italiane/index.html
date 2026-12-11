@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bontà Italiane</title>
+<meta name="claude:search" content="Tienda online de un distribuidor de alimentos y bebidas italianas: pasta, quesos, embutidos, harinas para pizza, conservas, dulces, vinos y cervezas. El cliente busca en el catálogo, añade productos a la cesta y envía el pedido por WhatsApp. Estilo de tienda de ultramarinos italiana con toldo a rayas rojas y etiquetas de precio de mostrador.">
+<meta name="description" content="Bontà Italiane: distribución de alimentos y bebidas italianas. Pasta, latticini, salumi, harinas para pizza, dulces y vinos. Pide online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a neighbourhood Italian alimentari, warm but businesslike (shops and restaurants buy here)
+   IDEA the shop counter: striped awning outside, handwritten-free printed price tags ("cartellini") on every product
+   PICTURE awning across the top, a counter scene (or the owner's own photo) with one big price tag
+   COLOUR pure white ground, tomato red fields, basil green support, wheat yellow for "a pedido"
+   TYPE Bodoni Moda (Parma's own typeface) for names, Archivo for text, Archivo Narrow for prices
+   LAYOUT laptop: awning, title band with photo beside it, category photo strip, catalogue grid; phone: stacked, cart as bottom bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110e);--ink:light-dark(#1b1714,#f3ece2);--soft:light-dark(#6b625a,#b4aa9e);--line:light-dark(#e7e1d9,#3a322b);--card:light-dark(#ffffff,#1e1915);--tint:light-dark(#faf6f0,#1b1612);--red:#c8231c;--redk:light-dark(#a51c16,#ff6b5e);--green:light-dark(#1e5b38,#7fc79a);--greenf:#1e5b38;--wheat:light-dark(#f4e3b5,#4a3c1c);--wheatk:light-dark(#6d5310,#f1d68a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:80px}
+#catalogo{scroll-margin-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.serif{font-family:"Bodoni Moda",Didot,Georgia,serif}
+.num{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* awning */
+.awning{height:46px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,#fff 44px 88px);position:relative}
+.awning::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:radial-gradient(circle at 22px 0,var(--red) 21px,transparent 22px) 0 0/88px 18px,radial-gradient(circle at 22px 0,#fff 21px,transparent 22px) 44px 0/88px 18px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.08))}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.logo b{font:700 26px/1 "Bodoni Moda",Georgia,serif;letter-spacing:-.01em}
+.logo small{font-size:12.5px;color:var(--soft);margin-top:4px}
+nav{display:flex;gap:18px;margin-left:auto;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500;padding:10px 2px}
+nav a:hover{color:var(--redk)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;padding:8px 12px;cursor:pointer;font-weight:600;font-size:14px;min-height:40px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cartbtn{display:flex;align-items:center;gap:8px;border:0;background:var(--red);color:#fff;border-radius:999px;padding:0 18px;min-height:44px;font-weight:600;cursor:pointer}
+.cartbtn span{background:#fff;color:var(--red);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+
+/* hero */
+.hero{padding-block:40px 36px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.htext{display:flex;flex-direction:column;justify-content:center;gap:18px}
+h1{font:500 clamp(36px,5vw,58px)/1.04 "Bodoni Moda",Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lead{font-size:18px;max-width:34em;margin:0;color:var(--soft)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:none;cursor:pointer}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn.g{background:var(--greenf);border-color:var(--greenf);color:#fff}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 0;padding:0;list-style:none}
+.facts li{display:flex;flex-direction:column;font-size:14px;color:var(--soft)}
+.facts b{font:700 28px/1.1 "Archivo Narrow",sans-serif;color:var(--ink)}
+.photo{position:relative;border-radius:6px;overflow:hidden;min-height:400px;background:#2a1d14}
+.photo img,.photo svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;right:22px;bottom:22px;background:#fff;color:#1b1714;padding:14px 18px 12px;border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.15);transform:rotate(-3deg);border-top:6px solid var(--red);min-width:190px}
+.tag i{font:italic 500 20px/1.1 "Bodoni Moda",serif;display:block}
+.tag .num{font-size:34px;color:#c8231c;line-height:1.1}
+.tag small{font-size:13px;color:#6b625a}
+
+/* categories strip */
+.cats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.cat{scroll-snap-align:start;border:0;padding:0;background:none;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.cat .ph{aspect-ratio:4/5;border-radius:6px;overflow:hidden;position:relative}
+.cat strong{font:500 17px/1.2 "Bodoni Moda",serif}
+.cat small{color:var(--soft);font-size:13px}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h2{font:500 clamp(30px,3.6vw,42px)/1.05 "Bodoni Moda",Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{color:var(--soft);margin:6px 0 0}
+
+/* fallback tile (used until real photos exist) */
+.fb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:var(--fbk);background:var(--fbg)}
+.fb::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--fbk) 7%,transparent) 9px 10px)}
+.fb em{position:relative;font:italic 500 clamp(22px,2.4vw,30px)/1 "Bodoni Moda",serif;letter-spacing:-.01em}
+.fb span{position:relative;font-size:12.5px;opacity:.8;margin-top:6px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+
+/* catalogue */
+.tools{position:sticky;top:69px;z-index:10;background:var(--bg);padding-block:12px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.trow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;min-height:46px;background:var(--card)}
+.search input{border:0;outline:0;background:none;flex:1;font-size:16px;min-height:44px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;font-weight:500;font-size:14.5px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--soft);font-size:14px;white-space:nowrap}
+.group{margin-bottom:44px}
+.group h3{font:500 28px/1.1 "Bodoni Moda",serif;margin:0 0 4px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.group h3 small{font:400 15px Archivo,sans-serif;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/3;position:relative}
+.card .fb em{font-size:22px}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h4{font:500 18px/1.2 "Bodoni Moda",serif;margin:0}
+.brand{font-size:13.5px;color:var(--soft)}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.price .num{font-size:24px;color:var(--redk)}
+.price small{color:var(--soft);font-size:14px;white-space:nowrap}
+.flag{align-self:flex-start;background:var(--wheat);color:var(--wheatk);font-size:12.5px;font-weight:600;border-radius:4px;padding:2px 8px}
+.add{display:flex;gap:8px;align-items:center}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;height:44px}
+.qty button{width:40px;height:100%;border:0;background:none;cursor:pointer;font-size:20px;line-height:1}
+.qty output{min-width:26px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.addb{flex:1;min-height:44px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;padding:0 12px}
+.addb.ok{background:var(--greenf);color:#fff}
+.empty{padding:40px 0;color:var(--soft);font-size:18px}
+
+/* how + contact */
+.how{background:var(--greenf);color:#fff}
+.how h2{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.step h3{font:500 24px/1.15 "Bodoni Moda",serif;margin:12px 0 6px}
+.step p{margin:0;color:#d6e8dc}
+.step svg{width:52px;height:52px}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.cbox{border:1px solid var(--line);border-radius:6px;padding:24px;background:var(--tint);display:grid;gap:14px}
+.cbox a{font-weight:600;font-size:19px;text-decoration:none}
+.cbox small{display:block;color:var(--soft);font-size:13.5px}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--soft);font-size:14px}
+.ft{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.band{padding-block:clamp(40px,5vw,72px)}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,14,10,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-2px 0 0 var(--line)}
+body.open .scrim{opacity:1;pointer-events:auto}
+body.open .drawer{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:30px}
+.x{width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;border-radius:50%}
+.db{overflow-y:auto;flex:1;padding:8px 20px 20px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.line b{font:500 17px/1.2 "Bodoni Moda",serif}
+.line small{color:var(--soft);font-size:13.5px}
+.line .qty{height:38px;justify-self:start;width:132px;justify-content:space-between}
+.line .qty button{width:34px}
+.rm{border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:13.5px;padding:6px 0;justify-self:start}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font-size:18px}
+.tot .num{font-size:30px}
+.note{font-size:13.5px;color:var(--soft);margin:4px 0 16px}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input[type=text],input[type=tel],textarea,select{border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;font-size:16px;background:var(--card);font-weight:400;min-height:46px}
+textarea{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:6px;padding:0 12px;min-height:46px;font-weight:500;cursor:pointer}
+.seg input{accent-color:var(--red);width:18px;height:18px}
+.err{color:var(--redk);font-size:14px;min-height:1em;margin:0}
+.df{padding:14px 20px 18px;border-top:1px solid var(--line);display:grid;gap:10px}
+.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff;width:100%}
+.alt{display:flex;gap:10px;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--soft);flex-wrap:wrap}
+.alt button{border:0;background:none;text-decoration:underline;cursor:pointer;color:var(--ink);font-size:13.5px;min-height:36px}
+.mbar{display:none}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;z-index:50;transition:.2s;font-weight:500;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){.hgrid,.contact{grid-template-columns:1fr}.photo{min-height:300px;order:-1}nav a{display:none}}
+@media (max-width:600px){.awning{height:30px;background-size:auto}.steps{grid-template-columns:1fr}.hero{padding-top:28px}.logo b{font-size:22px}.two{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cb{padding:10px}.cb h4{font-size:16px}.price .num{font-size:20px}.add{flex-direction:column;align-items:stretch}.qty{justify-content:space-between}.tools{top:61px}.hd{min-height:60px;gap:12px}.cartbtn{display:none}.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;justify-content:space-between;align-items:center;background:var(--red);color:#fff;border:0;border-radius:999px;min-height:54px;padding:0 20px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2)}.mbar[hidden]{display:none}footer{padding-bottom:90px}.tag{right:12px;bottom:12px;min-width:0}.tag .num{font-size:26px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.scrim,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="Bontà Italiane"><b>Bontà Italiane</b><small data-t="tagline">Distribución de alimentos y bebidas italianas</small></a>
+    <nav aria-label="Principal">
+      <a href="#catalogo" data-t="navCat">Catálogo</a>
+      <a href="#como" data-t="navHow">Cómo pedir</a>
+      <a href="#contacto" data-t="navContact">Contacto</a>
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="it" aria-pressed="false">IT</button>
+      </div>
+      <button class="cartbtn" type="button" id="openCart"><span data-t="cart">Cesta</span><span id="cartCount">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hgrid">
+      <div class="htext">
+        <h1 data-t="h1">Pasta, quesos y embutidos traídos de Italia</h1>
+        <p class="lead" data-t="lead">Abastecemos a pizzerías, restaurantes, tiendas y particulares: harinas Caputo, mozzarella de búfala, Parma, San Daniele, vinos de Campania y dulces napolitanos.</p>
+        <div class="cta">
+          <a class="btn p" href="#catalogo" data-t="ctaCat">Ver catálogo</a>
+          <a class="btn" href="https://wa.me/34622258149" target="_blank" rel="noopener" data-t="ctaWa">Escribir por WhatsApp</a>
+        </div>
+        <ul class="facts">
+          <li><b id="nProd">0</b><span data-t="fProd">productos</span></li>
+          <li><b id="nCat">0</b><span data-t="fCat">categorías</span></li>
+          <li><b>+34 622 25 81 49</b><span data-t="fTel">pedidos y consultas</span></li>
+        </ul>
+      </div>
+      <div class="photo" id="heroPhoto">
+        <svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2618"/><stop offset="1" stop-color="#22160e"/></linearGradient>
+            <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset="1" stop-color="#5b3a20"/></linearGradient>
+            <linearGradient id="moz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#e9e1cf"/></linearGradient>
+            <radialGradient id="lamp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffd99a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="800" height="560" fill="url(#wall)"/>
+          <rect width="800" height="560" fill="url(#lamp)"/>
+          <!-- shelves with tins and bottles -->
+          <g id="shelf"><rect x="0" y="0" width="800" height="10" fill="#6b4426"/><rect x="0" y="10" width="800" height="5" fill="#2a1a0f"/></g>
+          <use href="#shelf" y="150"/><use href="#shelf" y="290"/>
+          <g id="row1"></g>
+          <!-- hanging salami and prosciutto -->
+          <g stroke="#c9b48a" stroke-width="2"><line x1="560" y1="0" x2="560" y2="40"/><line x1="610" y1="0" x2="610" y2="30"/><line x1="660" y1="0" x2="660" y2="46"/><line x1="720" y1="0" x2="720" y2="26"/></g>
+          <ellipse cx="560" cy="92" rx="17" ry="54" fill="#7a2a1f"/><ellipse cx="555" cy="88" rx="5" ry="40" fill="#9a3d2e" opacity=".6"/>
+          <ellipse cx="610" cy="82" rx="15" ry="52" fill="#5e2018"/><ellipse cx="606" cy="80" rx="4" ry="38" fill="#86362a" opacity=".6"/>
+          <path d="M640 46 q20 -8 40 0 q14 60 -4 96 q-16 18 -32 0 q-18 -36 -4 -96z" fill="#b2683f"/><path d="M648 52 q8 50 0 80" stroke="#d9925f" stroke-width="5" fill="none" opacity=".6"/>
+          <ellipse cx="720" cy="76" rx="16" ry="50" fill="#7a2a1f"/>
+          <!-- counter -->
+          <rect x="0" y="420" width="800" height="140" fill="url(#wood)"/>
+          <rect x="0" y="412" width="800" height="14" fill="#a8744a"/>
+          <!-- cheese wheel -->
+          <ellipse cx="200" cy="410" rx="120" ry="26" fill="#000" opacity=".25"/>
+          <path d="M90 330 h220 v70 a110 22 0 0 1 -220 0z" fill="#e2b85c"/>
+          <ellipse cx="200" cy="330" rx="110" ry="22" fill="#f1d58e"/>
+          <path d="M200 330 L310 330 A110 22 0 0 1 286 344z" fill="#f6e3b0"/>
+          <path d="M90 345 a110 22 0 0 0 220 0" stroke="#c99a3e" stroke-width="3" fill="none"/>
+          <!-- mozzarella on plate -->
+          <ellipse cx="430" cy="414" rx="96" ry="18" fill="#000" opacity=".25"/>
+          <ellipse cx="430" cy="404" rx="96" ry="20" fill="#ece6da"/>
+          <ellipse cx="400" cy="384" rx="44" ry="30" fill="url(#moz)"/>
+          <ellipse cx="465" cy="390" rx="34" ry="23" fill="url(#moz)"/>
+          <ellipse cx="388" cy="372" rx="14" ry="7" fill="#fff" opacity=".8"/>
+          <path d="M470 372 q16 -14 30 -6 q-6 12 -30 6z" fill="#3c8a4a"/><path d="M486 366 q4 -18 22 -20 q0 16 -22 20z" fill="#2f7340"/>
+          <!-- tomatoes -->
+          <circle cx="560" cy="398" r="20" fill="#c8231c"/><circle cx="552" cy="390" r="5" fill="#ff7a6a" opacity=".7"/>
+          <circle cx="590" cy="404" r="15" fill="#b51d17"/>
+          <path d="M553 378 l7 4 l7 -4 l-3 7z" fill="#2f7340"/>
+        </svg>
+        <div class="tag"><i>Mozzarella di Bufala</i><span class="num">13,50 €</span> <small>/ kg</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-h"><div><h2 data-t="catsH">Lo que tenemos en el almacén</h2><p class="sub" data-t="catsSub">Toca una categoría para ir directo a sus productos.</p></div></div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <section id="catalogo" class="band" style="padding-top:0">
+    <div class="tools">
+      <div class="wrap">
+        <div class="trow">
+          <label class="search" for="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Buscar: burrata, Caputo, Rummo…" aria-label="Buscar"></label>
+          <span class="count" id="count"></span>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+      </div>
+    </div>
+    <div class="wrap" id="list"></div>
+  </section>
+
+  <section id="como" class="band how">
+    <div class="wrap">
+      <h2 data-t="howH">Cómo hacer tu pedido</h2>
+      <div class="steps">
+        <div class="step"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.4"><path d="M8 14h6l5 22h20l5-16H17"/><circle cx="22" cy="42" r="3"/><circle cx="37" cy="42" r="3"/></svg><h3 data-t="s1h">Llena la cesta</h3><p data-t="s1p">Elige productos y cantidades. Los productos por kilo se calculan por peso aproximado.</p></div>
+        <div class="step"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.4"><path d="M10 40l3-9a16 16 0 1 1 6 6z"/><path d="M20 21c1 5 5 9 10 10l3-3 4 2-1 4c-9 0-16-7-16-16l4-1 2 4z"/></svg><h3 data-t="s2h">Envía por WhatsApp</h3><p data-t="s2p">El pedido llega a nuestro WhatsApp con todos los datos. También puedes copiarlo y mandarlo por email.</p></div>
+        <div class="step"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.4"><rect x="6" y="16" width="26" height="20"/><path d="M32 22h8l6 7v7H32"/><circle cx="15" cy="40" r="4"/><circle cx="38" cy="40" r="4"/></svg><h3 data-t="s3h">Confirmamos y entregamos</h3><p data-t="s3p">Te confirmamos disponibilidad, total final y entrega o recogida. El pago se acuerda al confirmar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="band">
+    <div class="wrap contact">
+      <div>
+        <h2 data-t="cH">Hablemos de tu pedido</h2>
+        <p class="sub" style="font-size:18px;max-width:34em" data-t="cP">Precios de venta al público y para revendedores. Para pedidos grandes, productos bajo pedido o tartas por encargo, escríbenos y te preparamos un presupuesto.</p>
+      </div>
+      <div class="cbox">
+        <div><small>WhatsApp / Tel.</small><a href="https://wa.me/34622258149" target="_blank" rel="noopener">+34 622 25 81 49</a></div>
+        <div><small>Email</small><a href="mailto:bontaitaliane@yahoo.com">bontaitaliane@yahoo.com</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap ft"><span>© <span id="yr"></span> Bontà Italiane</span><span data-t="foot">Precios sujetos a variación. Imágenes orientativas.</span></div></footer>
+
+<button class="mbar" id="mbar" type="button" hidden><span><span data-t="viewCart">Ver cesta</span> · <span id="mCount">0</span></span><span class="num" id="mTotal">0,00 €</span></button>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cesta" aria-hidden="true">
+  <div class="dh"><h2 data-t="cart">Cesta</h2><button class="x" type="button" id="closeCart" aria-label="Cerrar">×</button></div>
+  <div class="db">
+    <div id="lines"></div>
+    <div class="tot"><span data-t="est">Total estimado</span><span class="num" id="total">0,00 €</span></div>
+    <p class="note" data-t="estNote">Los productos por kilo se ajustan al peso real. Te confirmamos el total antes de entregar.</p>
+    <form id="form" novalidate>
+      <div class="two">
+        <label for="fName"><span data-t="fName">Nombre</span><input id="fName" type="text" autocomplete="name" required></label>
+        <label for="fPhone"><span data-t="fPhone">Teléfono</span><input id="fPhone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <label for="fBiz"><span data-t="fBiz">Negocio (opcional)</span><input id="fBiz" type="text" autocomplete="organization"></label>
+      <div class="seg" role="radiogroup">
+        <label><input type="radio" name="mode" value="ent" checked><span data-t="mDel">Entrega</span></label>
+        <label><input type="radio" name="mode" value="rec"><span data-t="mPick">Recogida</span></label>
+      </div>
+      <label for="fAddr" id="addrWrap"><span data-t="fAddr">Dirección de entrega</span><input id="fAddr" type="text" autocomplete="street-address"></label>
+      <label for="fNote"><span data-t="fNote">Notas (día preferido, horario…)</span><textarea id="fNote"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </div>
+  <div class="df">
+    <a class="btn wa" id="send" href="https://wa.me/34622258149" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-t="send">Enviar pedido por WhatsApp</span></a>
+    <div class="alt"><span data-t="orEmail">o por email: bontaitaliane@yahoo.com</span><button type="button" id="copy" data-t="copy">Copiar pedido</button></div>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// ---------- Product data (from the "Listino Prezzi" PDF). Format: name | price | unit | flags (o = su ordinazione, r = su richiesta)
+const RAW = {
+"pasta-secca": `Bucatini n.15 "De Cecco"|1,55|500 gr
+Ditalini Lisci n.58 "De Cecco"|1,55|500 gr
+Linguine n.13 "Rummo"|1,55|500 gr
+Linguine n.7 "De Cecco"|1,55|500 gr
+Pasta Mista n.120 "De Cecco"|1,55|500 gr
+Penne Rigate n.41|1,55|500 gr
+Penne Ziti Rigate n.27 "De Cecco"|1,55|500 gr
+Riso Carnaroli "Scotti"|3,00|kg
+Spaghetti Grossi Quadrati n.221 "Rummo"|1,70|500 gr
+Spaghettoni n.220 "De Cecco"|1,50|500 gr
+Spaghetti n.3 "Rummo"|1,40|500 gr
+Fettuccine n.223 "De Cecco"|2,50|500 gr
+Rigatoni n.24 "De Cecco"|1,55|500 gr
+Rigatoni n.50 "Rummo"|1,40|500 gr
+Rigatoni n.50 "Divella"|1,20|500 gr
+Spaghetti "Divella"|1,20|500 gr
+Penne "Divella"|1,20|500 gr
+Spaghetti "De Cecco"|1,55|500 gr
+Lasagna all'uovo "De Cecco"|3,50|500 gr
+Penne Rigate "Molisana"|1,40|500 gr`,
+"pasta-fresca": `Spaghetti alla Chitarra "Nonna Viola"|2,50|500 gr
+Fusilli Avellinesi "Nonna Viola"|2,50|500 gr
+Ravioli Ricotta di Bufala "Casa Buratti"|5,00|500 gr
+Gnocchi Napoletani "Tradizione Mediterranea"|2,50|kg
+Orecchiette "Nonna Viola"|2,50|500 gr
+Scialatielli "Nonna Viola"|2,50|500 gr
+Cavatelli "Nonna Viola"|2,50|500 gr
+Tagliatelle all'uovo|3,00|500 gr
+Paccheri "Nonna Viola"|2,50|500 gr`,
+"latticini": `Mozzarella di Bufala (250 gr)|13,50|kg
+Burratina con Testa (125 gr)|13,50|kg
+Mozzarella Cubettata|8,50|kg
+Fiordilatte in Acqua|8,50|kg
+Bocconcini di Bufala (250 gr)|13,50|kg|o
+Fiordilatte Julienne Taglio Napoli|7,50|kg
+Stracciatella|13,50|kg
+Provola Silana bianca/affumicata|18,00|2 kg
+Caciocavallo Fresco|11,00|kg
+Stracchino "Nonno Nanni"|13,50|kg|o
+Gorgonzola|12,00|kg
+Ricotta Fresca|9,00|1,5 kg
+Mascarpone|4,80|500 gr
+Mascarpone|18,50|2 kg|o
+Filoni di Mozzarella|18,00|2 kg
+Burrata Affumicata|15,00|kg
+Burrata al Tartufo (125 gr)|||o`,
+"farina": `Farina Caputo Blu|27,50|25 kg
+Farina Caputo Rossa|28,00|25 kg
+Farina di Semola Rimacinata|9,00|5 kg
+Farina di Semola Rimacinata|30,00|25 kg
+Farina "'O Sole Napule"|26,50|25 kg
+Farina Caputo Nuvola|38,50|25 kg
+Farina 5ST Pizza Napoletana|28,00|25 kg`,
+"salumi": `Prosciutto Crudo a Pezzi|11,00|kg
+Prosciutto Crudo Intero|10,50|kg
+Crudo di Parma|20,00|kg
+San Daniele|21,00|kg
+Porchetta tipo Ariccia|12,00|kg
+Prosciutto Cotto|6,00|kg
+Salame Piccante|11,00|kg
+Guanciale|12,00|kg
+Bresaola Sottofesa|22,00|kg
+Pancetta Arrotolata|11,00|kg
+Pancetta Tesa|10,00|kg
+Spianata Calabra|14,00|kg
+Salame Napoli|10,00|kg
+Salame Milano|10,00|kg
+Speck Tirolo|11,00|kg
+'Nduja Calabrese|15,00|kg
+Bresaola Punta d'Anca|23,00|kg
+Mortadella "Fiorucci"|9,50|kg
+Finocchiona|16,00|kg
+Capocollo|12,00|kg`,
+"formaggi": `Pecorino Grattugiato (busta)|9,50|500 gr
+Mix Grattugiato|9,50|kg
+Grana a Pezzi|17,00|kg
+Grana Grattugiato|14,50|kg
+Parmigiano a Pezzi 24 Mesi|20,00|kg
+Parmigiano Grattugiato|19,00|kg
+Caciocavallo Stagionato|14,00|kg
+Provolone Dolce|10,00|kg
+Provolone Piccante|12,00|kg
+Ricotta Stagionata "Cacioricotta"|9,00|kg
+Scamorza Affumicata (500 gr)|9,00|500 gr|o
+Formaggio di Pecora "Nigro"|12,00|kg
+Formaggio Farcito con Olive "Nigro"|12,00|kg
+Formaggio Farcito con Rucola "Nigro"|12,00|kg
+Formaggio Farcito con Peperoncino "Nigro"|12,00|kg
+Provolone Asiago|9,00|kg
+Pecorino a Pezzi|4,00|200 gr
+Pecorino Romano Forma|20,00|kg
+Taleggio|12,00|kg`,
+"salse": `Pelati Nobile "Strianese - La Rosina"|3,80|3 kg
+Pelati Nobile "Strianese - La Rosina" (6 latte)|22,00|6 × 3 kg
+Pa' Pizza "La Fiammante"|6,00|5 kg
+Polpa Fine "Bon Sole"|5,50|5 kg
+Polpa Finissima "Fiammante"|6,00|5 kg
+Polpa "Mutti"|1,50|700 gr
+Pelati "La Carmela"|4,40|3 kg
+Pesto Genovese "Gaia"|12,00|kg
+Crema 4 Formaggi|17,00|780 gr
+Crema Funghi Trifolati|16,50|780 gr`,
+"conserve": `Friarielli|7,00|kg
+Friarielli|20,00|3 kg
+Gamberi all'olio|10,00|kg
+Carciofi all'acqua (box)|7,50|2450 gr
+Funghi in Acqua (box)|7,50|2550 gr
+Olio Extra Vergine d'Oliva Italiano|8,00|lt
+Olio al Tartufo Bianco|14,00|250 ml
+Carciofi Marinati|10,00|980 gr
+Carciofi Grigliati|10,00|kg
+Olive Rondelle Nere/Verdi|12,00|2 kg
+Olive Rondelle Nere/Verdi|30,00|5 kg
+Olive Nere al Vetro "La Bella Cerignola"|30,00|3 kg
+Olive Nere con Nocciolo|30,00|5 kg
+Olive Nere/Verdi con Nocciolo|15,00|3 kg
+Olive Taggiasche|35,00|5 kg
+Olive Schiacciate|20,00|3 kg
+Capperi al Sale|11,00|kg
+Capperoni con Stelo|12,00|kg
+Pomodori Secchi|19,00|3 kg
+Pomodorini "La Rosina"|1,00|400 gr
+Filetti di Acciughe|11,00|720 gr
+Peperoni Ripieni al Tonno|29,00|3 kg
+Scarole Condite|8,00|kg
+Melanzane Arrostite (vaschetta)|24,00|2 kg
+Melanzane sott'olio|13,00|3 kg
+Funghi Misti alla Contadina|21,00|3 kg`,
+"dolci": `Pastiera Napoletana|12,00|kg
+Torta Pistacchio e Cioccolato Bianco|||r
+Torta Cioccolato Bianco e Nero|||r
+Cannoli Mignon Mix|10,00|15 pz
+Apolline Napoletane Mignon Mix|11,00|15 pz
+Sbriciolona al Cioccolato|14,00|2 kg
+Sbriciolona alla Marmellata|14,00|kg
+Occhi di Bue Mix|7,00|6 pz
+Zuppetta / Millefoglie Nutella|7,00|6 pz
+Savoiardi|2,50|pz
+Mulino Bianco Macine|3,00|pz
+Mulino Bianco Gallette|3,50|pz
+Mulino Bianco Spicchi di Sole|3,50|pz
+Mulino Bianco Cuor di Mele|3,50|pz
+Mulino Bianco Abbracci|3,50|pz
+Mulino Bianco Fette Biscottate|2,50|pz
+Pan di Stelle|3,50|pz
+Gocciole Pavesi|3,50|pz
+Buondì Motta Classico/Cioccolato/Ciliegia|3,50|pz
+Girella Motta|3,50|pz
+Kinder Delice|4,00|pz
+Kinder Brioches Latte|4,00|pz
+Kinder Pancioc|4,00|pz
+Kinder Colazione Più|4,00|pz`,
+"pasticceria": `Crema di Pistacchio Master Martini (IRCA)|145,00|13 kg
+Crema di Pistacchio Master Martini (IRCA)|70,00|5 kg
+Crema di Pistacchio Master Martini (IRCA)|60,00|5 kg
+Crema di Nocciola Master Martini (IRCA)|125,00|13 kg
+Crema di Nocciola Bianca|125,00|13 kg
+Nutella Ferrero|21,00|3 kg
+Nutkao Bianca|30,00|3 kg
+Crema Vaniglia|35,00|5 kg
+Crema Vaniglia|70,00|13 kg
+Gelatina|25,00|6 kg
+Granella di Pistacchio|40,00|kg
+Granella di Nocciola|20,00|kg
+Lievito Lievital|8,00|confezione
+Cannoncini a Sfoglia|18,00|kg
+Cannoli Siciliani Mignon|18,00|kg
+Cannoli Siciliani Grandi|20,00|kg
+Cannoli Croccanti|18,00|kg
+Apolline Vuote|18,00|kg
+Tartellette Grandi|38,00|100 pz
+Tartellette Mignon|35,00|100 pz`,
+"pizza": `Box Pizza 24×24|22,00|100 pz
+Box Pizza 33×33|26,00|100 pz
+Box Pizza 45×45|38,00|54 pz
+Box Pizza 34×56|34,00|50 pz
+Base Pizza 30×40|4,50|2 pz
+Base Pizza 30|3,50|2 pz
+Base Pizza Napoli|3,70|2 pz
+Mezzo Panuozzo|2,30|2 pz
+Panuozzo Intero|3,50|2 pz
+Marenna|3,30|4 pz`,
+"vini": `Falanghina "Cantina Corvino" – San Valentino Torio|3,50|75 cl
+Falanghina "Cantina Corvino" – San Valentino Torio|1,50|25 cl
+Aglianico "Cantina Corvino" – San Valentino Torio|3,50|75 cl
+Aglianico "Cantina Corvino" – San Valentino Torio|1,50|25 cl
+Falanghina "36 Casali"|10,00|75 cl
+Aglianico "36 Casali"|10,00|75 cl
+Spumante Millesimato|7,00|75 cl
+Prosecco Italiano|8,00|75 cl`,
+"bevande": `Estathé Limone|24,00|24 pz
+Estathé Pesca|24,00|24 pz
+Estathé Brik Limone|45,00|72 pz
+Estathé Brik Pesca|45,00|72 pz
+Tennent's|43,00|33 cl
+Peroni|22,50|66 cl
+Peroni|3,50|33 cl
+Menabrea|1,50|33 cl
+Nastro Azzurro|3,50|pz
+Ichnusa Non Filtrata|1,50|33 cl
+Ichnusa Non Filtrata|10,00|66 cl
+Birra Messina Sale|10,00|50 cl
+Moretti|7,00|33 cl
+Ceres|8,00|33 cl`
+};
+// category: [IT name, ES name, ground, ink]
+const CATS = {
+"pasta-secca":["Pasta secca","Pasta seca","#f3dfa2","#5c4410"],
+"pasta-fresca":["Pasta fresca","Pasta fresca","#f7e9c4","#6a4d12"],
+"latticini":["Latticini freschi","Lácteos frescos","#eef1ea","#1e5b38"],
+"farina":["Farina","Harinas","#efe9df","#4f4232"],
+"salumi":["Salumi","Embutidos","#f2d3cb","#8a2318"],
+"formaggi":["Formaggi","Quesos","#f6e3b0","#6b4c0e"],
+"salse":["Salse e pomodoro","Salsas y tomate","#f6cfc8","#a51c16"],
+"conserve":["Conserve e olio","Conservas y aceite","#dfe7cf","#3d5520"],
+"dolci":["Dolci","Dulces","#f5ddd2","#7a3a22"],
+"pasticceria":["Pasticceria","Pastelería","#e8efd9","#3f5e22"],
+"pizza":["Pizzeria","Para pizzería","#efe2cf","#6b4426"],
+"vini":["Vini","Vinos","#ead6dc","#6a1b33"],
+"bevande":["Birre e bevande","Cervezas y bebidas","#f4ecc8","#6a5410"]
+};
+const T = {
+es:{tagline:"Distribución de alimentos y bebidas italianas",navCat:"Catálogo",navHow:"Cómo pedir",navContact:"Contacto",cart:"Cesta",h1:"Pasta, quesos y embutidos traídos de Italia",lead:"Abastecemos a pizzerías, restaurantes, tiendas y particulares: harinas Caputo, mozzarella de búfala, Parma, San Daniele, vinos de Campania y dulces napolitanos.",ctaCat:"Ver catálogo",ctaWa:"Escribir por WhatsApp",fProd:"productos",fCat:"categorías",fTel:"pedidos y consultas",catsH:"Lo que tenemos en el almacén",catsSub:"Toca una categoría para ir directo a sus productos.",howH:"Cómo hacer tu pedido",s1h:"Llena la cesta",s1p:"Elige productos y cantidades. Los productos por kilo se calculan por peso aproximado.",s2h:"Envía por WhatsApp",s2p:"El pedido llega a nuestro WhatsApp con todos los datos. También puedes copiarlo y mandarlo por email.",s3h:"Confirmamos y entregamos",s3p:"Te confirmamos disponibilidad, total final y entrega o recogida. El pago se acuerda al confirmar.",cH:"Hablemos de tu pedido",cP:"Precios de venta al público y para revendedores. Para pedidos grandes, productos bajo pedido o tartas por encargo, escríbenos y te preparamos un presupuesto.",foot:"Precios sujetos a variación. Imágenes orientativas.",viewCart:"Ver cesta",est:"Total estimado",estNote:"Los productos por kilo se ajustan al peso real. Te confirmamos el total antes de entregar.",fName:"Nombre",fPhone:"Teléfono",fBiz:"Negocio (opcional)",mDel:"Entrega",mPick:"Recogida",fAddr:"Dirección de entrega",fNote:"Notas (día preferido, horario…)",send:"Enviar pedido por WhatsApp",orEmail:"o por email: bontaitaliane@yahoo.com",copy:"Copiar pedido",
+all:"Todo",search:"Buscar: burrata, Caputo, Rummo…",add:"Añadir",added:"Añadido",onOrder:"Bajo pedido",onReq:"Precio a consultar",ask:"Consultar",results:n=>n+(n==1?" producto":" productos"),none:"No hay productos con esa búsqueda.",emptyCart:"Tu cesta está vacía. Añade productos del catálogo.",remove:"Quitar",tbc:"a confirmar",errEmpty:"Añade al menos un producto.",errName:"Escribe tu nombre y teléfono.",errAddr:"Indica la dirección de entrega.",copied:"Pedido copiado",copyFail:"No se pudo copiar",addedT:"Añadido a la cesta",items:n=>n+(n==1?" artículo":" artículos"),
+msg:"Hola Bontà Italiane, quiero hacer este pedido:",mName:"Nombre",mPhone:"Teléfono",mBiz:"Negocio",mMode:"Modo",mAddr:"Dirección",mNote:"Notas",mTot:"Total estimado"},
+it:{tagline:"Distribuzione di alimenti e bevande italiane",navCat:"Catalogo",navHow:"Come ordinare",navContact:"Contatti",cart:"Carrello",h1:"Pasta, formaggi e salumi direttamente dall'Italia",lead:"Riforniamo pizzerie, ristoranti, negozi e privati: farine Caputo, mozzarella di bufala, Parma, San Daniele, vini campani e dolci napoletani.",ctaCat:"Vedi il catalogo",ctaWa:"Scrivici su WhatsApp",fProd:"prodotti",fCat:"categorie",fTel:"ordini e informazioni",catsH:"Cosa c'è in magazzino",catsSub:"Tocca una categoria per andare ai suoi prodotti.",howH:"Come ordinare",s1h:"Riempi il carrello",s1p:"Scegli prodotti e quantità. I prodotti al chilo si calcolano a peso indicativo.",s2h:"Invia su WhatsApp",s2p:"L'ordine arriva sul nostro WhatsApp con tutti i dati. Puoi anche copiarlo e inviarlo per email.",s3h:"Confermiamo e consegniamo",s3p:"Ti confermiamo disponibilità, totale finale e consegna o ritiro. Il pagamento si concorda alla conferma.",cH:"Parliamo del tuo ordine",cP:"Prezzi di vendita al pubblico e per rivenditori. Per ordini grandi, prodotti su ordinazione o torte su richiesta, scrivici e ti prepariamo un preventivo.",foot:"Prezzi soggetti a variazioni. Immagini indicative.",viewCart:"Vedi carrello",est:"Totale indicativo",estNote:"I prodotti al chilo si adeguano al peso reale. Ti confermiamo il totale prima della consegna.",fName:"Nome",fPhone:"Telefono",fBiz:"Attività (facoltativo)",mDel:"Consegna",mPick:"Ritiro",fAddr:"Indirizzo di consegna",fNote:"Note (giorno preferito, orario…)",send:"Invia l'ordine su WhatsApp",orEmail:"o per email: bontaitaliane@yahoo.com",copy:"Copia l'ordine",
+all:"Tutto",search:"Cerca: burrata, Caputo, Rummo…",add:"Aggiungi",added:"Aggiunto",onOrder:"Su ordinazione",onReq:"Prezzo su richiesta",ask:"Chiedi",results:n=>n+(n==1?" prodotto":" prodotti"),none:"Nessun prodotto per questa ricerca.",emptyCart:"Il carrello è vuoto. Aggiungi prodotti dal catalogo.",remove:"Rimuovi",tbc:"da confermare",errEmpty:"Aggiungi almeno un prodotto.",errName:"Scrivi nome e telefono.",errAddr:"Indica l'indirizzo di consegna.",copied:"Ordine copiato",copyFail:"Impossibile copiare",addedT:"Aggiunto al carrello",items:n=>n+(n==1?" articolo":" articoli"),
+msg:"Ciao Bontà Italiane, vorrei fare questo ordine:",mName:"Nome",mPhone:"Telefono",mBiz:"Attività",mMode:"Modalità",mAddr:"Indirizzo",mNote:"Note",mTot:"Totale indicativo"}
+};
+const PHONE = "34622258149";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+// parse products
+const P = [];
+for (const [cat, txt] of Object.entries(RAW)) {
+  for (const row of txt.split("\n")) {
+    const [full, pr, unit, fl = ""] = row.split("|");
+    const m = full.match(/^(.*?)\s*"([^"]+)"\s*(.*)$/);
+    const name = m ? (m[1] + (m[3] ? " " + m[3] : "")).trim() : full;
+    const brand = m ? m[2] : "";
+    let id = slug(full + "-" + (unit || "x"));
+    while (P.some(p => p.id === id)) id += "-b";
+    P.push({ id, cat, name, brand, full, price: pr ? parseFloat(pr.replace(",", ".")) : null, unit: unit || "", ord: fl.includes("o"), req: fl.includes("r") || !pr });
+  }
+}
+const byId = Object.fromEntries(P.map(p => [p.id, p]));
+
+let lang = "es", cat = "all", query = "";
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("bi-cart") || "{}"); lang = localStorage.getItem("bi-lang") || "es"; } catch (e) {}
+for (const k in cart) if (!byId[k] || !(cart[k] > 0)) delete cart[k];
+const save = () => { try { localStorage.setItem("bi-cart", JSON.stringify(cart)); localStorage.setItem("bi-lang", lang); } catch (e) {} };
+const t = k => T[lang][k];
+const eur = n => n.toLocaleString(lang === "it" ? "it-IT" : "es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+const catName = c => CATS[c][lang === "it" ? 0 : 1];
+
+// photo with layered fallback: product photo -> category photo -> printed label tile
+function photo(p, c, big) {
+  const [, , bg, ink] = CATS[c];
+  const word = p ? CATS[c][0] : catName(c);
+  const sub = p ? (p.brand || catName(c)) : (P.filter(x => x.cat === c).length + " " + t("fProd"));
+  const srcs = (p ? ["img/produtos/" + p.id + ".jpg"] : []).concat("img/categorias/" + c + ".jpg");
+  return `<div class="fb" style="--fbg:${bg};--fbk:${ink}"><em>${esc(word)}</em><span>${esc(sub)}</span></div><img alt="" loading="lazy" decoding="async" src="${srcs[0]}" data-next="${srcs.slice(1).join(",")}">`;
+}
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (img.tagName !== "IMG" || !img.dataset || img.dataset.next === undefined) return;
+  const rest = img.dataset.next ? img.dataset.next.split(",") : [];
+  if (rest.length) { img.dataset.next = rest.slice(1).join(","); img.src = rest[0]; } else img.remove();
+}, true);
+// shelves in the drawn hero scene
+{ const g = $("#row1"); let s = 7, out = "";
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const cols = ["#c8231c","#e8c35a","#1e5b38","#f1ece0","#2b4c7e","#8a2a1f"];
+  for (const y of [150, 290]) { let x = 14; while (x < (y === 150 ? 520 : 780)) {
+    const tall = rnd() > .55, w = tall ? 22 : 34 + rnd() * 10, h = tall ? 74 + rnd() * 30 : 46 + rnd() * 18, c = cols[Math.floor(rnd() * cols.length)];
+    out += tall ? `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" rx="7" fill="#2f4a2a"/><rect x="${x+8}" y="${y-h-16}" width="6" height="18" fill="#2f4a2a"/><rect x="${x+2}" y="${y-h*.55}" width="${w-4}" height="${h*.28}" fill="${c}"/>`
+               : `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="#bdb3a3"/><rect x="${x}" y="${y-h*.8}" width="${w}" height="${h*.6}" fill="${c}"/><rect x="${x}" y="${y-h}" width="${w}" height="4" fill="#e9e3d8"/><rect x="${x+3}" y="${y-h*.8}" width="4" height="${h*.6}" fill="#fff" opacity=".25"/>`;
+    x += w + 6 + rnd() * 8; } }
+  g.innerHTML = out; }
+// hero photo (img/hero.jpg) replaces the drawn scene when present
+{ const h = new Image(); h.onload = () => { h.alt = ""; h.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover"; $("#heroPhoto svg").replaceWith(h); }; h.src = "img/hero.jpg"; }
+
+function renderStatic() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = t(el.dataset.t); if (typeof v === "string") el.textContent = v; });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $("#q").placeholder = t("search");
+  $("#nProd").textContent = P.length;
+  $("#nCat").textContent = Object.keys(CATS).length;
+  $("#cats").innerHTML = Object.keys(CATS).map(c => `<button class="cat" type="button" data-cat="${c}"><div class="ph">${photo(null, c)}</div><strong>${esc(catName(c))}</strong><small>${P.filter(p => p.cat === c).length} ${t("fProd")}</small></button>`).join("");
+  $("#chips").innerHTML = [["all", t("all")]].concat(Object.keys(CATS).map(c => [c, catName(c)])).map(([k, n]) => `<button class="chip" type="button" data-chip="${k}" aria-pressed="${k === cat}">${esc(n)}</button>`).join("");
+}
+
+const pick = {};
+function card(p) {
+  const q = pick[p.id] || 1;
+  const priceHtml = p.price != null ? `<span class="num">${eur(p.price)}</span><small>/ ${esc(p.unit)}</small>` : `<small>${t("onReq")}</small>`;
+  return `<article class="card"><div class="ph">${photo(p, p.cat)}</div><div class="cb">
+    ${p.ord || p.req ? `<span class="flag">${t(p.req ? "onReq" : "onOrder")}</span>` : ""}
+    <h4>${esc(p.name)}</h4>${p.brand ? `<span class="brand">${esc(p.brand)}</span>` : ""}
+    <div class="price">${priceHtml}</div>
+    <div class="add"><div class="qty"><button type="button" data-dec="${p.id}" aria-label="−">−</button><output id="o-${p.id}">${q}</output><button type="button" data-inc="${p.id}" aria-label="+">+</button></div>
+    <button class="addb" type="button" data-add="${p.id}">${p.req ? t("ask") : t("add")}</button></div></div></article>`;
+}
+function renderList() {
+  const words = slug(query).split("-").filter(Boolean);
+  const hit = p => (cat === "all" || p.cat === cat) && words.every(w => slug(p.full + " " + catName(p.cat) + " " + CATS[p.cat][0]).includes(w));
+  const items = P.filter(hit);
+  $("#count").textContent = t("results")(items.length);
+  if (!items.length) { $("#list").innerHTML = `<p class="empty">${t("none")}</p>`; return; }
+  $("#list").innerHTML = Object.keys(CATS).map(c => {
+    const g = items.filter(p => p.cat === c);
+    if (!g.length) return "";
+    return `<section class="group" id="g-${c}"><h3>${esc(catName(c))}<small>${lang === "it" ? "" : esc(CATS[c][0])}</small></h3><div class="grid">${g.map(card).join("")}</div></section>`;
+  }).join("");
+}
+
+function lineText(p, q) {
+  const sub = p.price != null ? eur(p.price * q) : t("tbc");
+  return `• ${q} × ${p.full}${p.unit ? " (" + p.unit + ")" : ""} — ${sub}${p.ord ? " [" + t("onOrder") + "]" : ""}`;
+}
+function totals() {
+  let sum = 0, n = 0;
+  for (const [id, q] of Object.entries(cart)) { const p = byId[id]; n += q; if (p.price != null) sum += p.price * q; }
+  return { sum, n };
+}
+function orderText() {
+  const { sum } = totals();
+  const mode = document.querySelector("input[name=mode]:checked").value;
+  const L = [t("msg"), ""];
+  for (const [id, q] of Object.entries(cart)) L.push(lineText(byId[id], q));
+  L.push("", `${t("mTot")}: ${eur(sum)}`, "");
+  L.push(`${t("mName")}: ${$("#fName").value.trim()}`, `${t("mPhone")}: ${$("#fPhone").value.trim()}`);
+  if ($("#fBiz").value.trim()) L.push(`${t("mBiz")}: ${$("#fBiz").value.trim()}`);
+  L.push(`${t("mMode")}: ${t(mode === "ent" ? "mDel" : "mPick")}`);
+  if (mode === "ent") L.push(`${t("mAddr")}: ${$("#fAddr").value.trim()}`);
+  if ($("#fNote").value.trim()) L.push(`${t("mNote")}: ${$("#fNote").value.trim()}`);
+  return L.join("\n");
+}
+function renderCart() {
+  const ids = Object.keys(cart);
+  const { sum, n } = totals();
+  $("#cartCount").textContent = n;
+  $("#mCount").textContent = t("items")(n);
+  $("#mTotal").textContent = eur(sum);
+  $("#mbar").hidden = n === 0;
+  $("#total").textContent = eur(sum);
+  $("#lines").innerHTML = ids.length ? ids.map(id => {
+    const p = byId[id], q = cart[id];
+    return `<div class="line"><div><b>${esc(p.name)}</b><br><small>${esc(p.brand ? p.brand + " · " : "")}${p.price != null ? eur(p.price) + " / " + esc(p.unit) : t("onReq")}</small></div>
+    <span class="num">${p.price != null ? eur(p.price * q) : t("tbc")}</span>
+    <div class="qty"><button type="button" data-cdec="${id}" aria-label="−">−</button><output>${q}</output><button type="button" data-cinc="${id}" aria-label="+">+</button></div>
+    <button class="rm" type="button" data-rm="${id}">${t("remove")}</button></div>`;
+  }).join("") : `<p class="empty" style="font-size:16px">${t("emptyCart")}</p>`;
+  $("#send").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(orderText());
+  save();
+}
+function validate() {
+  if (!Object.keys(cart).length) return t("errEmpty");
+  if (!$("#fName").value.trim() || !$("#fPhone").value.trim()) return t("errName");
+  if (document.querySelector("input[name=mode]:checked").value === "ent" && !$("#fAddr").value.trim()) return t("errAddr");
+  return "";
+}
+let toastT;
+function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 1800); }
+function openCart(on) {
+  document.body.classList.toggle("open", on);
+  $("#drawer").setAttribute("aria-hidden", !on);
+  if (on) $("#closeCart").focus();
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button,a"); if (!b) return;
+  const d = b.dataset;
+  if (d.lang) { lang = d.lang; renderStatic(); renderList(); renderCart(); }
+  else if (d.cat || d.chip) {
+    cat = d.cat || d.chip; query = ""; $("#q").value = "";
+    document.querySelectorAll("[data-chip]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chip === cat));
+    renderList();
+    if (d.cat) $("#catalogo").scrollIntoView();
+  }
+  else if (d.inc) { pick[d.inc] = (pick[d.inc] || 1) + 1; $("#o-" + d.inc).textContent = pick[d.inc]; }
+  else if (d.dec) { pick[d.dec] = Math.max(1, (pick[d.dec] || 1) - 1); $("#o-" + d.dec).textContent = pick[d.dec]; }
+  else if (d.add) {
+    cart[d.add] = (cart[d.add] || 0) + (pick[d.add] || 1); pick[d.add] = 1;
+    $("#o-" + d.add).textContent = 1; renderCart();
+    b.classList.add("ok"); b.textContent = t("added"); toast(t("addedT"));
+    setTimeout(() => { b.classList.remove("ok"); b.textContent = byId[d.add].req ? t("ask") : t("add"); }, 1200);
+  }
+  else if (d.cinc) { cart[d.cinc]++; renderCart(); }
+  else if (d.cdec) { cart[d.cdec]--; if (cart[d.cdec] < 1) delete cart[d.cdec]; renderCart(); }
+  else if (d.rm) { delete cart[d.rm]; renderCart(); }
+  else if (b.id === "openCart" || b.id === "mbar") openCart(true);
+  else if (b.id === "closeCart") openCart(false);
+  else if (b.id === "send") {
+    const err = validate(); $("#err").textContent = err;
+    if (err) { e.preventDefault(); return; }
+    b.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(orderText());
+  }
+  else if (b.id === "copy") {
+    const err = validate(); $("#err").textContent = err; if (err) return;
+    navigator.clipboard.writeText(orderText()).then(() => toast(t("copied")), () => toast(t("copyFail")));
+  }
+});
+$("#scrim").addEventListener("click", () => openCart(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape") openCart(false); });
+$("#q").addEventListener("input", e => { query = e.target.value; renderList(); });
+$("#form").addEventListener("input", () => { $("#err").textContent = ""; renderCart(); });
+$("#form").addEventListener("change", () => { $("#addrWrap").hidden = document.querySelector("input[name=mode]:checked").value !== "ent"; renderCart(); });
+$("#form").addEventListener("submit", e => e.preventDefault());
+$("#yr").textContent = new Date().getFullYear();
+
+renderStatic(); renderList(); renderCart();
+}
+</script>
+</body>
+</html>
