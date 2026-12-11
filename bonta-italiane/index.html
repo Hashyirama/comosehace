@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bontà Italiane</title>
-<meta name="claude:search" content="Tienda online de un distribuidor de alimentos y bebidas italianas: pasta, quesos, embutidos, harinas para pizza, conservas, dulces, vinos y cervezas. El cliente busca en el catálogo, añade productos a la cesta y envía el pedido por WhatsApp. Estilo de tienda de ultramarinos italiana con toldo a rayas rojas y etiquetas de precio de mostrador.">
+<meta name="claude:search" content="Tienda online de un distribuidor de alimentos y bebidas italianas: pasta, quesos, embutidos, harinas para pizza, conservas, dulces, vinos y cervezas. El cliente busca en el catálogo, añade productos a la cesta y envía el pedido por WhatsApp. Estilo de tienda de ultramarinos italiana con toldo a rayas rojas, fotos de producto sobre fondo crema y etiquetas de precio de mostrador.">
 <meta name="description" content="Bontà Italiane: distribución de alimentos y bebidas italianas. Pasta, latticini, salumi, harinas para pizza, dulces y vinos. Pide online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,8 +64,11 @@ h1{font:500 clamp(36px,5vw,58px)/1.04 "Bodoni Moda",Georgia,serif;letter-spacing
 .facts{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 0;padding:0;list-style:none}
 .facts li{display:flex;flex-direction:column;font-size:14px;color:var(--soft)}
 .facts b{font:700 28px/1.1 "Archivo Narrow",sans-serif;color:var(--ink)}
-.photo{position:relative;border-radius:6px;overflow:hidden;min-height:400px;background:#2a1d14}
-.photo img,.photo svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo{position:relative;border-radius:6px;overflow:hidden;min-height:400px;background:#fdf6e9}
+.mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2px;background:#efe6d6}
+.mosaic .ph{position:relative;background:#fdf6e9}
+.mosaic .fb{--fbg:#fdf6e9 !important;--fbk:#8a7a66 !important}
+.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tag{position:absolute;right:22px;bottom:22px;background:#fff;color:#1b1714;padding:14px 18px 12px;border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.15);transform:rotate(-3deg);border-top:6px solid var(--red);min-width:190px}
 .tag i{font:italic 500 20px/1.1 "Bodoni Moda",serif;display:block}
 .tag .num{font-size:34px;color:#c8231c;line-height:1.1}
@@ -83,7 +86,6 @@ h2{font:500 clamp(30px,3.6vw,42px)/1.05 "Bodoni Moda",Georgia,serif;letter-spaci
 
 /* fallback tile (used until real photos exist) */
 .fb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:var(--fbk);background:var(--fbg)}
-.fb::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--fbk) 7%,transparent) 9px 10px)}
 .fb em{position:relative;font:italic 500 clamp(22px,2.4vw,30px)/1 "Bodoni Moda",serif;letter-spacing:-.01em}
 .fb span{position:relative;font-size:12.5px;opacity:.8;margin-top:6px}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
@@ -102,7 +104,8 @@ h2{font:500 clamp(30px,3.6vw,42px)/1.05 "Bodoni Moda",Georgia,serif;letter-spaci
 .group h3 small{font:400 15px Archivo,sans-serif;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.card .ph{aspect-ratio:4/3;position:relative}
+.card .ph{aspect-ratio:1/1;position:relative;background:#fdf6e9}
+.card .fb{--fbg:#fdf6e9 !important;--fbk:#8a7a66 !important;align-items:center;justify-content:center;text-align:center}
 .card .fb em{font-size:22px}
 .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .cb h4{font:500 18px/1.2 "Bodoni Moda",serif;margin:0}
@@ -209,46 +212,7 @@ textarea{min-height:76px;resize:vertical}
         </ul>
       </div>
       <div class="photo" id="heroPhoto">
-        <svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2618"/><stop offset="1" stop-color="#22160e"/></linearGradient>
-            <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset="1" stop-color="#5b3a20"/></linearGradient>
-            <linearGradient id="moz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#e9e1cf"/></linearGradient>
-            <radialGradient id="lamp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffd99a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>
-          </defs>
-          <rect width="800" height="560" fill="url(#wall)"/>
-          <rect width="800" height="560" fill="url(#lamp)"/>
-          <!-- shelves with tins and bottles -->
-          <g id="shelf"><rect x="0" y="0" width="800" height="10" fill="#6b4426"/><rect x="0" y="10" width="800" height="5" fill="#2a1a0f"/></g>
-          <use href="#shelf" y="150"/><use href="#shelf" y="290"/>
-          <g id="row1"></g>
-          <!-- hanging salami and prosciutto -->
-          <g stroke="#c9b48a" stroke-width="2"><line x1="560" y1="0" x2="560" y2="40"/><line x1="610" y1="0" x2="610" y2="30"/><line x1="660" y1="0" x2="660" y2="46"/><line x1="720" y1="0" x2="720" y2="26"/></g>
-          <ellipse cx="560" cy="92" rx="17" ry="54" fill="#7a2a1f"/><ellipse cx="555" cy="88" rx="5" ry="40" fill="#9a3d2e" opacity=".6"/>
-          <ellipse cx="610" cy="82" rx="15" ry="52" fill="#5e2018"/><ellipse cx="606" cy="80" rx="4" ry="38" fill="#86362a" opacity=".6"/>
-          <path d="M640 46 q20 -8 40 0 q14 60 -4 96 q-16 18 -32 0 q-18 -36 -4 -96z" fill="#b2683f"/><path d="M648 52 q8 50 0 80" stroke="#d9925f" stroke-width="5" fill="none" opacity=".6"/>
-          <ellipse cx="720" cy="76" rx="16" ry="50" fill="#7a2a1f"/>
-          <!-- counter -->
-          <rect x="0" y="420" width="800" height="140" fill="url(#wood)"/>
-          <rect x="0" y="412" width="800" height="14" fill="#a8744a"/>
-          <!-- cheese wheel -->
-          <ellipse cx="200" cy="410" rx="120" ry="26" fill="#000" opacity=".25"/>
-          <path d="M90 330 h220 v70 a110 22 0 0 1 -220 0z" fill="#e2b85c"/>
-          <ellipse cx="200" cy="330" rx="110" ry="22" fill="#f1d58e"/>
-          <path d="M200 330 L310 330 A110 22 0 0 1 286 344z" fill="#f6e3b0"/>
-          <path d="M90 345 a110 22 0 0 0 220 0" stroke="#c99a3e" stroke-width="3" fill="none"/>
-          <!-- mozzarella on plate -->
-          <ellipse cx="430" cy="414" rx="96" ry="18" fill="#000" opacity=".25"/>
-          <ellipse cx="430" cy="404" rx="96" ry="20" fill="#ece6da"/>
-          <ellipse cx="400" cy="384" rx="44" ry="30" fill="url(#moz)"/>
-          <ellipse cx="465" cy="390" rx="34" ry="23" fill="url(#moz)"/>
-          <ellipse cx="388" cy="372" rx="14" ry="7" fill="#fff" opacity=".8"/>
-          <path d="M470 372 q16 -14 30 -6 q-6 12 -30 6z" fill="#3c8a4a"/><path d="M486 366 q4 -18 22 -20 q0 16 -22 20z" fill="#2f7340"/>
-          <!-- tomatoes -->
-          <circle cx="560" cy="398" r="20" fill="#c8231c"/><circle cx="552" cy="390" r="5" fill="#ff7a6a" opacity=".7"/>
-          <circle cx="590" cy="404" r="15" fill="#b51d17"/>
-          <path d="M553 378 l7 4 l7 -4 l-3 7z" fill="#2f7340"/>
-        </svg>
+        <div class="mosaic" id="mosaic"></div>
         <div class="tag"><i>Mozzarella di Bufala</i><span class="num">13,50 €</span> <small>/ kg</small></div>
       </div>
     </div>
@@ -566,6 +530,9 @@ all:"Tutto",search:"Cerca: burrata, Caputo, Rummo…",add:"Aggiungi",added:"Aggi
 msg:"Ciao Bontà Italiane, vorrei fare questo ordine:",mName:"Nome",mPhone:"Telefono",mBiz:"Attività",mMode:"Modalità",mAddr:"Indirizzo",mNote:"Note",mTot:"Totale indicativo"}
 };
 const PHONE = "34622258149";
+// product photo shown on each category tile until img/categorias/<cat>.jpg exists
+const REP = {"pasta-secca":"rigatoni-n-24-de-cecco-500-gr","pasta-fresca":"spaghetti-alla-chitarra-nonna-viola-500-gr","latticini":"mozzarella-di-bufala-250-gr-kg","farina":"farina-caputo-blu-25-kg","salumi":"crudo-di-parma-kg","formaggi":"parmigiano-a-pezzi-24-mesi-kg","salse":"pelati-nobile-strianese-la-rosina-3-kg","conserve":"olive-taggiasche-5-kg","dolci":"cannoli-mignon-mix-15-pz","pasticceria":"crema-di-pistacchio-master-martini-irca-13-kg","pizza":"base-pizza-napoli-2-pz","vini":"aglianico-36-casali-75-cl","bevande":"peroni-66-cl"};
+const HERO = ["mozzarella-di-bufala-250-gr-kg","crudo-di-parma-kg","parmigiano-a-pezzi-24-mesi-kg","farina-caputo-blu-25-kg","pelati-nobile-strianese-la-rosina-3-kg","cannoli-mignon-mix-15-pz"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -599,7 +566,7 @@ function photo(p, c, big) {
   const [, , bg, ink] = CATS[c];
   const word = p ? CATS[c][0] : catName(c);
   const sub = p ? (p.brand || catName(c)) : (P.filter(x => x.cat === c).length + " " + t("fProd"));
-  const srcs = (p ? ["img/produtos/" + p.id + ".jpg"] : []).concat("img/categorias/" + c + ".jpg");
+  const srcs = p ? ["img/produtos/" + p.id + ".jpg", "img/categorias/" + c + ".jpg"] : ["img/categorias/" + c + ".jpg", "img/produtos/" + (REP[c] || P.find(x => x.cat === c).id) + ".jpg"];
   return `<div class="fb" style="--fbg:${bg};--fbk:${ink}"><em>${esc(word)}</em><span>${esc(sub)}</span></div><img alt="" loading="lazy" decoding="async" src="${srcs[0]}" data-next="${srcs.slice(1).join(",")}">`;
 }
 document.addEventListener("error", e => {
@@ -608,24 +575,15 @@ document.addEventListener("error", e => {
   const rest = img.dataset.next ? img.dataset.next.split(",") : [];
   if (rest.length) { img.dataset.next = rest.slice(1).join(","); img.src = rest[0]; } else img.remove();
 }, true);
-// shelves in the drawn hero scene
-{ const g = $("#row1"); let s = 7, out = "";
-  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-  const cols = ["#c8231c","#e8c35a","#1e5b38","#f1ece0","#2b4c7e","#8a2a1f"];
-  for (const y of [150, 290]) { let x = 14; while (x < (y === 150 ? 520 : 780)) {
-    const tall = rnd() > .55, w = tall ? 22 : 34 + rnd() * 10, h = tall ? 74 + rnd() * 30 : 46 + rnd() * 18, c = cols[Math.floor(rnd() * cols.length)];
-    out += tall ? `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" rx="7" fill="#2f4a2a"/><rect x="${x+8}" y="${y-h-16}" width="6" height="18" fill="#2f4a2a"/><rect x="${x+2}" y="${y-h*.55}" width="${w-4}" height="${h*.28}" fill="${c}"/>`
-               : `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="#bdb3a3"/><rect x="${x}" y="${y-h*.8}" width="${w}" height="${h*.6}" fill="${c}"/><rect x="${x}" y="${y-h}" width="${w}" height="4" fill="#e9e3d8"/><rect x="${x+3}" y="${y-h*.8}" width="4" height="${h*.6}" fill="#fff" opacity=".25"/>`;
-    x += w + 6 + rnd() * 8; } }
-  g.innerHTML = out; }
 // hero photo (img/hero.jpg) replaces the drawn scene when present
-{ const h = new Image(); h.onload = () => { h.alt = ""; h.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover"; $("#heroPhoto svg").replaceWith(h); }; h.src = "img/hero.jpg"; }
+{ const h = new Image(); h.onload = () => { h.alt = ""; h.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover"; $("#mosaic").replaceWith(h); }; h.src = "img/hero.jpg"; }
 
 function renderStatic() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => { const v = t(el.dataset.t); if (typeof v === "string") el.textContent = v; });
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("#q").placeholder = t("search");
+  { const m = $("#mosaic"); if (m) m.innerHTML = HERO.map(id => `<div class="ph">${photo(byId[id], byId[id].cat)}</div>`).join(""); }
   $("#nProd").textContent = P.length;
   $("#nCat").textContent = Object.keys(CATS).length;
   $("#cats").innerHTML = Object.keys(CATS).map(c => `<button class="cat" type="button" data-cat="${c}"><div class="ph">${photo(null, c)}</div><strong>${esc(catName(c))}</strong><small>${P.filter(p => p.cat === c).length} ${t("fProd")}</small></button>`).join("");
